@@ -1,0 +1,53 @@
+# Releases the library when a version tag is pushed (v1.0.0, v1.2.0).
+#
+# A platform library is released by the platform's own CI: the portal binds the run to this repository by GitHub's ids,
+# so nothing is stored here. A tag goes to dev, then staging, then production; each job runs in the GitHub
+# Environment of the same name, so give staging and production a required reviewer. Replace my-library with the
+# library's name.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/check.mjs
+
+  dev:
+    needs: check
+    permissions:
+      id-token: write
+      contents: read
+    uses: robutlerai/app-ci/.github/workflows/library-release.yml@v1
+    with:
+      library: my-library
+      environment: dev
+
+  staging:
+    needs: dev
+    permissions:
+      id-token: write
+      contents: read
+    uses: robutlerai/app-ci/.github/workflows/library-release.yml@v1
+    with:
+      library: my-library
+      environment: staging
+
+  production:
+    needs: staging
+    permissions:
+      id-token: write
+      contents: read
+    uses: robutlerai/app-ci/.github/workflows/library-release.yml@v1
+    with:
+      library: my-library
+      environment: production

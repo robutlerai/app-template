@@ -18,3 +18,5 @@ jobs:
       - run: node test/check.mjs
       - name: Syntax of every module
         run: for f in app/*.js; do node --check --input-type=module < "$f"; done
+      - name: The library starter
+        run: node library/test/check.mjs

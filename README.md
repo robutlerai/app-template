@@ -81,3 +81,9 @@ npx robutler app logs --function <name>
 ```bash
 npm run check
 ```
+
+## A platform library instead of an app
+
+`library/` is the starter for one of the platform's own libraries, released by a version tag through app-ci's
+`library-release.yml` rather than as an app. Copy that folder to the root of a new repository; its README says the
+rest.

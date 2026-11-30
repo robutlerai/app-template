@@ -1,0 +1,6 @@
+{
+  "format": "robutler.library/1",
+  "name": "my-library",
+  "license": "LicenseRef-Robutler-Source-Available",
+  "peers": {}
+}
