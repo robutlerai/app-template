@@ -14,7 +14,7 @@ jobs:
   release:
     permissions:
       contents: read
-    uses: robutlerai/app-ci/.github/workflows/release.yml@v1
+    uses: robutlerai/app-ci/.github/workflows/release.yml@v2
     with:
       app-id: 00000000-0000-4000-8000-000000000000
       environment: production
